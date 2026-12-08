@@ -1,0 +1,28 @@
+{
+ "rows": 5561237,
+ "dropped_for_stockout_or_closure": 179903,
+ "stations": {
+  "E10": 7220,
+  "Gazole": 9594
+ },
+ "share_price_posted_same_day": 0.445,
+ "share_older_than_7_days": 0.0567,
+ "stations_with_price_by_date": {
+  "2022-05-10": {
+   "E10": 6818,
+   "Gazole": 9206
+  },
+  "2022-08-25": {
+   "E10": 6656,
+   "Gazole": 9037
+  },
+  "2022-09-15": {
+   "E10": 6629,
+   "Gazole": 9021
+  },
+  "2022-10-12": {
+   "E10": 4486,
+   "Gazole": 6531
+  }
+ }
+}

@@ -1,0 +1,9 @@
+scenario,policy,cost_eur,litres,stops,eur_per_l_paid,share_total,networks_used,km
+actual,"optimised, 1 card",690.025,417.937,10.000,1.556,1.000,TotalEnergies,4179.374
+actual,"optimised, 2 cards",690.025,417.937,10.000,1.556,1.000,TotalEnergies,4179.374
+actual,"optimised, any network",690.025,417.937,10.000,1.556,1.000,TotalEnergies,4179.374
+actual,refuel when low,787.606,417.937,,,,,4179.374
+no_discount,"optimised, 1 card",731.135,417.937,10.000,1.650,0.000,intermarche,4179.374
+no_discount,"optimised, 2 cards",728.138,417.937,10.000,1.645,0.000,intermarche + leclerc,4179.374
+no_discount,"optimised, any network",727.011,417.937,10.000,1.643,0.000,avia + carrefour + intermarche + leclerc,4179.374
+no_discount,refuel when low,802.030,417.937,,,,,4179.374

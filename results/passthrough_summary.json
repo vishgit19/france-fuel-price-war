@@ -1,0 +1,26 @@
+{
+ "0-2": {
+  "r2_of_cost_controls_in_quiet_period": 0.88,
+  "coef": {
+   "cost_1_7": 0.112,
+   "cost_8_14": 0.014,
+   "cost_15_28": -0.002
+  }
+ },
+ "2-5": {
+  "r2_of_cost_controls_in_quiet_period": 0.824,
+  "coef": {
+   "cost_1_7": 0.105,
+   "cost_8_14": -0.002,
+   "cost_15_28": -0.001
+  }
+ },
+ "5-10": {
+  "r2_of_cost_controls_in_quiet_period": 0.245,
+  "coef": {
+   "cost_1_7": 0.0,
+   "cost_8_14": 0.001,
+   "cost_15_28": 0.004
+  }
+ }
+}

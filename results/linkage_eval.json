@@ -1,0 +1,88 @@
+{
+ "fr_mainland_stations": 13506,
+ "osm_mainland_stations": 11983,
+ "ground_truth_links": 8730,
+ "radius_m": 1500,
+ "target_precision": 0.97,
+ "learned_coefficients": {
+  "log_dist": 0.028,
+  "dist_rank": -3.313,
+  "n_cand": -0.084,
+  "gap_next": 1.177,
+  "addr_sim": 1.485,
+  "has_addr": -0.917,
+  "postcode_match": 0.594,
+  "has_postcode": -0.376
+ },
+ "score_dist": {
+  "chosen_threshold": 0.89,
+  "calibration": {
+   "threshold": 0.89,
+   "predicted_on_truth": 2965,
+   "correct": 2877,
+   "precision": 0.9703204047217538,
+   "recall": 0.659106529209622
+  },
+  "test": {
+   "threshold": 0.89,
+   "predicted_on_truth": 2971,
+   "correct": 2861,
+   "precision": 0.9629754291484349,
+   "recall": 0.6554410080183276
+  },
+  "test_no_threshold": {
+   "threshold": 0.0,
+   "predicted_on_truth": 3852,
+   "correct": 3621,
+   "precision": 0.9400311526479751,
+   "recall": 0.829553264604811
+  }
+ },
+ "score_learned": {
+  "chosen_threshold": 0.59,
+  "calibration": {
+   "threshold": 0.59,
+   "predicted_on_truth": 3549,
+   "correct": 3445,
+   "precision": 0.9706959706959707,
+   "recall": 0.7892325315005727
+  },
+  "test": {
+   "threshold": 0.59,
+   "predicted_on_truth": 3627,
+   "correct": 3510,
+   "precision": 0.967741935483871,
+   "recall": 0.8041237113402062
+  },
+  "test_no_threshold": {
+   "threshold": 0.0,
+   "predicted_on_truth": 3872,
+   "correct": 3640,
+   "precision": 0.9400826446280992,
+   "recall": 0.8339060710194731
+  }
+ },
+ "final_links": {
+  "official_id": 8730,
+  "spatial_fuzzy": 1011
+ },
+ "fr_stations_linked_share": 0.7212,
+ "total_network_stations": 2236,
+ "top_brands": {
+  "Intermarch\u00e9": 1611,
+  "TotalEnergies": 978,
+  "Carrefour": 978,
+  "Total": 874,
+  "E.Leclerc": 604,
+  "Avia": 553,
+  "Esso": 437,
+  "Total Access": 380,
+  "Super U": 379,
+  "Syst\u00e8me U": 328,
+  "Carrefour Market": 259,
+  "Auchan": 247,
+  "Esso Express": 228,
+  "Eni": 159,
+  "E. Leclerc": 124
+ }
+}

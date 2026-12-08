@@ -1,0 +1,113 @@
+{
+ "first_stage": {
+  "Gazole_A_sep_discount_starts": {
+   "ct_per_l": -17.55,
+   "se": 0.2
+  },
+  "Gazole_B_may_discount_ends": {
+   "ct_per_l": 6.47,
+   "se": 0.15
+  },
+  "Gazole_placebo_1_aug": {
+   "ct_per_l": 1.74,
+   "se": 0.11
+  },
+  "E10_A_sep_discount_starts": {
+   "ct_per_l": -14.57,
+   "se": 0.22
+  },
+  "E10_B_may_discount_ends": {
+   "ct_per_l": 5.0,
+   "se": 0.23
+  },
+  "E10_placebo_1_aug": {
+   "ct_per_l": 0.57,
+   "se": 0.1
+  }
+ },
+ "pretrend_joint_p_simple": 0.0,
+ "pretrend_joint_p_main": 0.0,
+ "main": {
+  "A_sep_discount_starts": {
+   "0-1": {
+    "ct_per_l": 0.01,
+    "lo": -0.28,
+    "hi": 0.29
+   },
+   "1-2": {
+    "ct_per_l": 0.15,
+    "lo": -0.13,
+    "hi": 0.43
+   },
+   "2-3": {
+    "ct_per_l": -0.01,
+    "lo": -0.29,
+    "hi": 0.27
+   },
+   "3-5": {
+    "ct_per_l": -0.06,
+    "lo": -0.34,
+    "hi": 0.23
+   },
+   "5-10": {
+    "ct_per_l": 0.08,
+    "lo": -0.16,
+    "hi": 0.32
+   }
+  },
+  "B_may_discount_ends": {
+   "0-1": {
+    "ct_per_l": 0.61,
+    "lo": 0.36,
+    "hi": 0.85
+   },
+   "1-2": {
+    "ct_per_l": 0.43,
+    "lo": 0.21,
+    "hi": 0.64
+   },
+   "2-3": {
+    "ct_per_l": 0.39,
+    "lo": 0.16,
+    "hi": 0.62
+   },
+   "3-5": {
+    "ct_per_l": 0.2,
+    "lo": -0.04,
+    "hi": 0.43
+   },
+   "5-10": {
+    "ct_per_l": 0.09,
+    "lo": -0.13,
+    "hi": 0.3
+   }
+  },
+  "placebo_1_aug": {
+   "0-1": {
+    "ct_per_l": 0.97,
+    "lo": 0.66,
+    "hi": 1.27
+   },
+   "1-2": {
+    "ct_per_l": 0.87,
+    "lo": 0.56,
+    "hi": 1.18
+   },
+   "2-3": {
+    "ct_per_l": 0.99,
+    "lo": 0.64,
+    "hi": 1.33
+   },
+   "3-5": {
+    "ct_per_l": 0.58,
+    "lo": 0.23,
+    "hi": 0.93
+   },
+   "5-10": {
+    "ct_per_l": 0.18,
+    "lo": -0.11,
+    "hi": 0.46
+   }
+  }
+ }
+}
