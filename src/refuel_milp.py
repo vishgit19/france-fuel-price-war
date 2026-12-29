@@ -125,7 +125,8 @@ def refuel_when_low(tours, low=20.0):
     return total
 
 
-def main():
+def station_prices():
+    """Mainland stations off the motorway with a known brand, their network and mean diesel price in the study week."""
     f = pd.read_parquet(PROC / "station_features.parquet")
     f = f[~f.corsica & ~f.motorway & ~f.brand_group.isin(["unknown", "truck_or_gas", "independent", "other_fuel_brand", "other_supermarket"])]
     p = pd.read_parquet(PROC / "panel.parquet", filters=[("fuel", "==", "Gazole")])
@@ -133,6 +134,11 @@ def main():
     price = (p[p.day.between(*WEEK)].groupby("station_id").price_ct.mean() / 100).rename("price")
     st = f.merge(price, on="station_id")
     st["network"] = st.brand_group.replace(NETWORK)
+    return st
+
+
+def main():
+    st = station_prices()
     cut = -json.loads((RES / "did_summary.json").read_text())["first_stage"]["Gazole_A_sep_discount_starts"]["ct_per_l"] / 100
     rows = []
     for scenario in ("actual", "no_discount"):

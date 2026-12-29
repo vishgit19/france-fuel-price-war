@@ -1,0 +1,25 @@
+vans,stations,cards_allowed,candidate_stops,km,cost_eur,refuel_when_low_eur,saving,stops,cards,prepare_s,solve_s
+6,cheapest per 20 km,1,541,6720.534,1122.724,1249.729,0.102,15,TotalEnergies,0.051,0.038
+6,cheapest per 20 km,2,541,6720.534,1122.548,1249.729,0.102,15,TotalEnergies + leclerc,0.051,0.045
+6,cheapest per 20 km,7,541,6720.534,1122.439,1249.729,0.102,15,TotalEnergies + avia + carrefour + esso + intermarche + leclerc + systeme_u,0.051,0.029
+6,all,1,934,6720.534,1122.724,1249.729,0.102,15,TotalEnergies,0.051,0.071
+6,all,2,934,6720.534,1122.370,1249.729,0.102,15,TotalEnergies + esso,0.051,0.112
+6,all,7,934,6720.534,1122.195,1249.729,0.102,15,TotalEnergies + avia + carrefour + esso + intermarche + leclerc + systeme_u,0.051,0.046
+50,cheapest per 20 km,1,4593,57064.013,9466.267,10650.150,0.111,134,TotalEnergies,0.491,0.307
+50,cheapest per 20 km,2,4593,57064.013,9465.025,10650.150,0.111,135,TotalEnergies + carrefour,0.491,0.391
+50,cheapest per 20 km,7,4593,57064.013,9463.651,10650.150,0.111,134,TotalEnergies + avia + carrefour + esso + intermarche + leclerc + systeme_u,0.491,0.269
+50,all,1,8837,57064.013,9465.563,10650.150,0.111,134,TotalEnergies,0.491,0.654
+50,all,2,8837,57064.013,9464.321,10650.150,0.111,135,TotalEnergies + carrefour,0.491,1.153
+50,all,7,8837,57064.013,9462.703,10650.150,0.111,134,TotalEnergies + avia + carrefour + esso + intermarche + leclerc + systeme_u,0.491,0.454
+200,cheapest per 20 km,1,18890,240702.617,42673.013,44863.618,0.049,559,intermarche,1.827,1.238
+200,cheapest per 20 km,2,18890,240702.617,39918.237,44863.618,0.110,568,TotalEnergies + intermarche,1.827,1.528
+200,cheapest per 20 km,7,18890,240702.617,39912.504,44863.618,0.110,568,TotalEnergies + avia + carrefour + esso + intermarche + leclerc + systeme_u,1.827,1.087
+200,all,1,35463,240702.617,42664.855,44863.618,0.049,560,intermarche,1.827,2.537
+200,all,2,35463,240702.617,39914.022,44863.618,0.110,568,TotalEnergies + intermarche,1.827,4.345
+200,all,7,35463,240702.617,39907.582,44863.618,0.110,568,TotalEnergies + avia + carrefour + esso + intermarche + leclerc + systeme_u,1.827,1.736
+1000,cheapest per 20 km,1,93617,1189102.191,,221494.538,,0,none feasible,9.771,3.471
+1000,cheapest per 20 km,2,93617,1189102.191,196927.258,221494.538,0.111,2799,TotalEnergies + intermarche,9.771,7.855
+1000,cheapest per 20 km,7,93617,1189102.191,196896.111,221494.538,0.111,2802,TotalEnergies + avia + carrefour + esso + intermarche + leclerc + systeme_u,9.771,5.255
+1000,all,1,173895,1189102.191,,221494.538,,0,none feasible,9.771,7.614
+1000,all,2,173895,1189102.191,196896.668,221494.538,0.111,2793,TotalEnergies + intermarche,9.771,21.574
+1000,all,7,173895,1189102.191,196865.182,221494.538,0.111,2796,TotalEnergies + avia + carrefour + esso + intermarche + leclerc + systeme_u,9.771,9.012

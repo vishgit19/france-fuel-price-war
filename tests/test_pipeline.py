@@ -4,13 +4,16 @@ import pathlib
 import sys
 import unittest
 
+import numpy as np
 import pandas as pd
 from scipy.optimize import linprog
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "src"))
+import refuel_fleet as rf  # noqa: E402
 import refuel_milp as rm  # noqa: E402
 from brands import brand_group  # noqa: E402
 from build_panel import MAX_STALE_DAYS, build  # noqa: E402
+from robustness import split_signs  # noqa: E402
 
 T = pd.Timestamp
 
@@ -50,6 +53,16 @@ class Panel(unittest.TestCase):
         self.assertEqual(self.series(outage("2022-03-04 10:00", None)).index.max(), T("2022-03-03"))
 
 
+class Robustness(unittest.TestCase):
+    def test_rises_and_falls_add_up(self):
+        d = pd.DataFrame({"gap": [0.0, 1, 2], "c": [2.0, -3, 0]})
+        out, cols = split_signs(d, ["c"])
+        self.assertEqual(cols, ["c_up", "c_down"])
+        self.assertEqual(out.c_up.tolist(), [2, 0, 0])
+        self.assertEqual(out.c_down.tolist(), [0, -3, 0])
+        self.assertNotIn("c", out)
+
+
 class Milp(unittest.TestCase):
     def test_matches_brute_force(self):
         """Enumerate every stop pattern and solve the remaining linear program."""
@@ -74,6 +87,53 @@ class Milp(unittest.TestCase):
                     rm.solve({"t": (c, length)}, k)
             else:
                 self.assertAlmostEqual(rm.solve({"t": (c, length)}, k)[0], best, delta=0.02)
+
+
+
+class Fleet(unittest.TestCase):
+    """The decomposed solver must give the optimum of the single integer program, and plans that can be driven."""
+
+    def tours(self, rng):
+        out = {}
+        for van in ("a", "b"):
+            n, length = int(rng.integers(3, 9)), float(rng.uniform(300, 1500))
+            pos = np.sort(np.append(rng.uniform(0, 250), rng.uniform(0, length, n - 1)))   # first station in reach
+            out[van] = (pd.DataFrame({"pos": pos, "detour": rng.uniform(0, 10, n), "price": rng.uniform(1.4, 2.2, n).round(3), "network": rng.choice(list("xyz"), n)}), length)
+        return out
+
+    def test_matches_integer_program(self):
+        rng, solved = np.random.default_rng(1), 0
+        for _ in range(40):
+            tours, k = self.tours(rng), int(rng.integers(1, 4))
+            try:
+                expected = rm.solve(tours, k)[0]
+            except RuntimeError:
+                with self.assertRaises(RuntimeError):
+                    rf.solve_fleet(tours, k)
+                continue
+            cost, cards, buys = rf.solve_fleet(tours, k)
+            self.assertAlmostEqual(cost, expected, delta=2e-4 * expected)
+            self.drive(tours, k, cost, cards, buys)
+            solved += 1
+        self.assertGreater(solved, 10)
+
+    def drive(self, tours, k, cost, cards, buys):
+        """Follow the plan kilometre by kilometre and add up the bill."""
+        bill = 0.0
+        self.assertLessEqual(len(cards), k)
+        for van, (c, length) in tours.items():
+            tank, at = rm.START, 0.0
+            for b in buys[buys.tour == van].itertuples():
+                s = c.iloc[b.i]
+                tank -= rm.L_PER_KM * (s.pos - at); at = s.pos
+                self.assertGreaterEqual(tank, rm.RESERVE - 1e-6)
+                tank += b.litres
+                self.assertLessEqual(tank, rm.CAP + 1e-6)
+                self.assertIn(s.network, cards)
+                bill += s.price * b.litres + rm.WAGE * rm.STOP_MIN / 60 + s.detour * rm.detour_cost_per_km(s.price)
+            tank -= rm.L_PER_KM * (length - at)
+            self.assertAlmostEqual(tank, rm.START, places=6)
+        self.assertAlmostEqual(bill, cost, places=6)
 
 
 if __name__ == "__main__":

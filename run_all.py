@@ -3,7 +3,7 @@ import pathlib
 import subprocess
 import sys
 
-STEPS = ["download", "parse_france", "link_osm", "spatial_features", "build_panel", "did", "passthrough", "causal_ml", "corsica", "refuel_milp"]
+STEPS = ["download", "parse_france", "link_osm", "spatial_features", "build_panel", "did", "passthrough", "robustness", "causal_ml", "corsica", "refuel_milp", "refuel_fleet"]
 if __name__ == "__main__":
     src = pathlib.Path(__file__).resolve().parent / "src"
     for step in STEPS:
